@@ -182,6 +182,7 @@ class Boy:
             #추가
             game_world.add_collision_pair('grass:ball', None, ball)
             game_world.add_collision_pair('boy:ball', None, ball)
+            game_world.add_collision_pair('zombie:ball', None, ball)
 
     # 소년의 바운딩박스 정보를 알려줌 - 좌하 우상
     def get_bb(self):

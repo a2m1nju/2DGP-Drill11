@@ -33,6 +33,7 @@ class Zombie:
         self.load_images()
         self.frame = random.randint(0, 9)
         self.dir = random.choice([-1,1])
+        self.size = 1.0
 
 
     def get_bb(self):
@@ -50,12 +51,20 @@ class Zombie:
 
 
     def draw(self):
+        width = 200 * self.size
+        height = 200 * self.size
         if self.dir < 0:
-            Zombie.images['Walk'][int(self.frame)].composite_draw(0, 'h', self.x, self.y, 200, 200)
+            Zombie.images['Walk'][int(self.frame)].composite_draw(0, 'h', self.x, self.y, width, height)
         else:
-            Zombie.images['Walk'][int(self.frame)].draw(self.x, self.y, 200, 200)
+            Zombie.images['Walk'][int(self.frame)].draw(self.x, self.y, width, height)
         draw_rectangle(*self.get_bb())
 
     def handle_event(self, event):
         pass
+
+    def handle_collision(self, group, other):
+        if group == 'zombie:ball':
+            if not other.stopped:
+                self.size /= 2.0
+
 
