@@ -67,6 +67,12 @@ class Zombie:
     def handle_collision(self, group, other):
         if group == 'zombie:ball':
             if not other.stopped:
-                self.size /= 2.0
+                size_old = self.size
+                size_new = self.size / 2.0
+                new_y = 100 * (size_new - size_old)
+
+                self.y += new_y
+                self.size = size_new
+
 
 
