@@ -194,3 +194,6 @@ class Boy:
             self.ball_count += 1
             # game_world.remove_object(other) -> 이건 권장하지 않음
             # 객체의 운명을 자기 자신이 결정하는게 좋음
+
+        elif group == 'boy:zombie':
+            game_framework.quit()

@@ -81,5 +81,8 @@ class Zombie:
                 elif self.health == 0:
                     game_world.remove_object(self)
 
+        elif group == 'boy:zombie':
+            pass
+
 
 
