@@ -34,6 +34,7 @@ class Zombie:
         self.frame = random.randint(0, 9)
         self.dir = random.choice([-1,1])
         self.size = 1.0
+        self.health = 2
 
 
     def get_bb(self):
@@ -67,12 +68,18 @@ class Zombie:
     def handle_collision(self, group, other):
         if group == 'zombie:ball':
             if not other.stopped:
-                size_old = self.size
-                size_new = self.size / 2.0
-                new_y = 100 * (size_new - size_old)
+                self.health -= 1
 
-                self.y += new_y
-                self.size = size_new
+                if self.health == 1:
+                   size_old = self.size
+                   size_new = self.size / 2.0
+                   new_y = 100 * (size_new - size_old)
+
+                   self.y += new_y
+                   self.size = size_new
+
+                elif self.health == 0:
+                    game_world.remove_object(self)
 
 
 
